@@ -1,0 +1,117 @@
+@use "./themes";
+@use "./pages/home.scss";
+@use "./pages/not_found.scss";
+@use "./components/create_committee_btn.scss";
+
+@import "https://unpkg.com/open-props";
+@import "https://unpkg.com/open-props/normalize.min.css";
+@import "https://unpkg.com/open-props/buttons.min.css";
+
+body {
+    font-family: sans-serif;
+    text-align: center;
+    background: var(--background-darkest);
+    color: var(--foreground-light);
+}
+
+.tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip-text {
+    visibility: hidden;
+    opacity: 0;
+
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: var(--background-lightest);
+    color: var(--foreground-lightest);
+    padding: 5px 10px;
+    border-radius: 5px;
+    white-space: nowrap;
+    z-index: 10;
+
+    transition:
+        opacity 0.2s ease,
+        visibility 0s linear 0.5s;
+}
+
+.tooltip:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+
+    transition:
+        opacity 0.2s ease 0.5s,
+        visibility 0s linear 0s;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+
+    background: var(--background-dark);
+    color: var(--foreground-light);
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-evenly;
+
+    background: var(--background-light);
+    color: var(--foreground-lightest);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-align: center;
+    margin: 0 auto;
+    padding: 2rem;
+
+    color: var(--foreground-lightest);
+}
+
+p,
+button {
+    margin: var(--size-6);
+}
+
+p {
+    color: var(--foreground-dark);
+}
+
+body > picture,
+button {
+    background: var(--highlight-lightest);
+    color: var(--foreground-lightest);
+    border-color: var(--highlight-light);
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    margin: 0rem;
+}
+
+button:hover {
+    background: var(--highlight-light);
+
+    box-shadow: 0 0 4px 4px var(--background-darkest);
+}
+
+button:active {
+    background: var(--highlight-dark);
+}
+
+button:disabled {
+    background: var(--background-light);
+    color: var(--foreground-dark);
+}

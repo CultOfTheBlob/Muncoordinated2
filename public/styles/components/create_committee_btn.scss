@@ -1,0 +1,13 @@
+.create-committee-button-arrow {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 4px;
+    transition: transform 0.2s ease;
+
+    color: var(--foreground-lightest);
+}
+
+button:hover .create-committee-button-arrow {
+    transform: translateX(4px);
+    color: var(--highlight-darkest);
+}

@@ -1,4 +1,4 @@
-use crate::components::counter_btn::Button;
+use crate::components::home::create_committee;
 use leptos::prelude::*;
 
 /// Default Home Page
@@ -38,11 +38,16 @@ pub fn Home() -> impl IntoView {
                     />
                 </picture>
 
-                <h1>"Welcome to Leptos"</h1>
+                <h1>"Muncoordinated 2"</h1>
 
-                <div class="buttons">
-                    <Button />
-                    <Button increment=5 />
+                <h5 class="sub-header">
+                    "The collaborative browser-based Model UN committee management app but better"
+                </h5>
+
+                <h5 class="sub-header">"but better"</h5>
+
+                <div class="buttons create-committee-button">
+                    <create_committee::Button />
                 </div>
 
             </div>
