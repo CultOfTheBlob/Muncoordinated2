@@ -1,4 +1,4 @@
-use crate::components::home::create_committee;
+use crate::components::home::create_committee_btn;
 use leptos::prelude::*;
 
 /// Default Home Page
@@ -25,19 +25,6 @@ pub fn Home() -> impl IntoView {
 
             <div class="container">
 
-                <picture>
-                    <source
-                        srcset="https://raw.githubusercontent.com/leptos-rs/leptos/main/docs/logos/Leptos_logo_pref_dark_RGB.svg"
-                        media="(prefers-color-scheme: dark)"
-                    />
-                    <img
-                        src="https://raw.githubusercontent.com/leptos-rs/leptos/main/docs/logos/Leptos_logo_RGB.svg"
-                        alt="Leptos Logo"
-                        height="200"
-                        width="400"
-                    />
-                </picture>
-
                 <h1>"Muncoordinated 2"</h1>
 
                 <h5 class="sub-header">
@@ -47,7 +34,7 @@ pub fn Home() -> impl IntoView {
                 <h5 class="sub-header">"but better"</h5>
 
                 <div class="buttons create-committee-button">
-                    <create_committee::Button />
+                    <create_committee_btn::Button />
                 </div>
 
             </div>

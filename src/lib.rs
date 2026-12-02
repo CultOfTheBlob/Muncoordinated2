@@ -1,13 +1,16 @@
 //!  Muncoordinated, but better.
 
-use crate::pages::home::Home;
-use crate::pages::not_found::NotFound;
+use crate::{
+    pages::{create_committee::CreateCommittee, home::Home, not_found::NotFound},
+    routes::{CREATE_COMMITTEE, HOME},
+};
 use leptos::prelude::*;
 use leptos_meta::*;
-use leptos_router::{components::*, path};
+use leptos_router::{StaticSegment, components::*};
 
 mod components;
 mod pages;
+mod routes;
 
 /// An app router which renders the homepage and handles 404's
 #[component]
@@ -24,7 +27,8 @@ pub fn App() -> impl IntoView {
 
         <Router>
             <Routes fallback=|| NotFound>
-                <Route path=path!("/") view=Home />
+                <Route path=StaticSegment(HOME) view=Home />
+                <Route path=StaticSegment(CREATE_COMMITTEE) view=CreateCommittee />
             </Routes>
         </Router>
     }

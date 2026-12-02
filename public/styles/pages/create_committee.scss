@@ -1,0 +1,19 @@
+.create-committee-fields-container {
+    display: flex;
+    width: 25%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: left;
+    gap: 2.5rem;
+    padding: 2rem;
+    background-color: var(--background-dark);
+    border: 1px solid var(--highlight-dark);
+    border-radius: 8px;
+}
+
+.create-buttons-fields-container {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}

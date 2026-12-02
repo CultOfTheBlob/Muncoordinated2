@@ -1,7 +1,10 @@
 @use "./themes";
+@use "./pages/create_committee.scss";
 @use "./pages/home.scss";
 @use "./pages/not_found.scss";
+@use "./components/cancel_btn.scss";
 @use "./components/create_committee_btn.scss";
+@use "./components/finish_btn.scss";
 
 @import "https://unpkg.com/open-props";
 @import "https://unpkg.com/open-props/normalize.min.css";
@@ -52,11 +55,15 @@ body {
 .container {
     display: flex;
     flex-direction: column;
-    justify-content: space-around;
+    justify-content: center;
     align-items: center;
+    gap: 1rem;
 
-    background: var(--background-dark);
-    color: var(--foreground-light);
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    background: var(--background-darkest);
+    color: var(--foreground-lightest);
 }
 
 .buttons {
@@ -65,6 +72,171 @@ body {
 
     background: var(--background-light);
     color: var(--foreground-lightest);
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    gap: 0.75rem;
+
+    label {
+        text-align: left;
+        flex-shrink: 0;
+    }
+
+    input {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+@keyframes combo-box-pop-in {
+    from {
+        opacity: 0;
+        transform: translateY(-0.35rem) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.combo-box {
+    position: relative;
+    width: 100%;
+    font-family: var(--font-sans);
+
+    &__control {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    &__input {
+        width: 100%;
+        padding: var(--size-1) var(--size-6) var(--size-1) var(--size-3);
+        font-size: var(--font-size-1);
+        color: var(--foreground-lightest);
+        background-color: var(--background-light);
+        border: var(--border-size-1) solid var(--highlight-light);
+        border-radius: var(--radius-2);
+        transition:
+            border-color 150ms ease,
+            box-shadow 150ms ease;
+
+        &:focus {
+            outline: none;
+            border-color: var(--highlight-light);
+            box-shadow: 0 0 4px 4px var(--background-darkest);
+        }
+    }
+
+    &__icon svg,
+    &__clear svg {
+        width: 1rem;
+        height: 1rem;
+        display: block;
+    }
+
+    &__icon,
+    &__clear {
+        position: absolute;
+        right: var(--size-2);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--foreground-lightest);
+    }
+
+    &__icon {
+        pointer-events: none;
+
+        svg {
+            transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    }
+
+    &.is-open &__icon--chevron svg {
+        transform: rotate(180deg);
+    }
+
+    &__clear {
+        padding: 0 var(--size-1);
+        background: transparent;
+        border: none;
+        border-radius: var(--radius-1);
+        font-size: var(--font-size-2);
+        line-height: 1;
+        cursor: pointer;
+        transition:
+            background-color 140ms ease,
+            box-shadow 140ms ease,
+            transform 140ms ease;
+
+        &:hover {
+            background-color: var(--background-lightest);
+            box-shadow: 0 0 1px 1px var(--background-darkest);
+        }
+
+        &:active {
+            transform: scale(0.92);
+        }
+    }
+
+    &__list {
+        position: absolute;
+        z-index: var(--layer-3);
+        top: calc(100% + var(--size-1));
+        left: 0;
+        right: 0;
+        max-height: var(--size-13);
+        overflow-y: auto;
+        margin: 0;
+        padding: var(--size-1);
+        list-style: none;
+        text-align: left;
+        transform-origin: top center;
+        background-color: var(--background-light);
+        border: var(--border-size-1) solid var(--highlight-light);
+        border-radius: var(--radius-2);
+        box-shadow: 0 0 4px 4px var(--background-darkest);
+        animation: combo-box-pop-in 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    &__option {
+        padding: var(--size-2) var(--size-3);
+        max-width: 100%;
+        border-radius: var(--radius-1);
+        font-size: var(--font-size-1);
+        color: var(--foreground-lightest);
+        text-align: left;
+        cursor: pointer;
+        transition:
+            background-color 120ms ease,
+            color 120ms ease;
+
+        &.is-active {
+            background-color: var(--background-lightest);
+        }
+
+        &[aria-selected="true"] {
+            font-weight: var(--font-weight-6);
+            color: var(--highlight-light);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &__input,
+        &__icon svg,
+        &__clear,
+        &__list,
+        &__option {
+            transition: none;
+            animation: none;
+        }
+    }
 }
 
 h1,
@@ -99,19 +271,44 @@ button {
     margin-right: auto;
     text-align: center;
     margin: 0rem;
+
+    &:hover {
+        background: var(--highlight-light);
+        box-shadow: 0 0 4px 4px var(--background-darkest);
+    }
+
+    &:active {
+        background: var(--highlight-dark);
+    }
+
+    &:disabled {
+        background: var(--background-light);
+        color: var(--foreground-dark);
+    }
 }
 
-button:hover {
-    background: var(--highlight-light);
-
-    box-shadow: 0 0 4px 4px var(--background-darkest);
+label {
+    display: inline;
 }
 
-button:active {
-    background: var(--highlight-dark);
-}
+input {
+    background-color: var(--background-light);
+    transition-duration: 0.1s;
+    border-width: 1px;
+    border-color: var(--highlight-light);
 
-button:disabled {
-    background: var(--background-light);
-    color: var(--foreground-dark);
+    &:focus {
+        border-color: transparent;
+        outline-color: var(--highlight-light);
+    }
+
+    &.is-error {
+        border-width: 1px;
+        border-color: var(--highlight-error);
+
+        &:focus {
+            border-color: transparent;
+            outline-color: var(--highlight-error);
+        }
+    }
 }

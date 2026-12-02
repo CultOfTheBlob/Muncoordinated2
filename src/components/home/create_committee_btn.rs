@@ -1,3 +1,4 @@
+use crate::routes::CREATE_COMMITTEE;
 use leptos::prelude::*;
 use leptos_router::components::A;
 
@@ -5,7 +6,7 @@ use leptos_router::components::A;
 #[component]
 pub fn Button() -> impl IntoView {
     view! {
-        <A href="/create-new-committee">
+        <A href=CREATE_COMMITTEE>
             <button class="tooltip">
                 "Create Committee"
                 <svg
