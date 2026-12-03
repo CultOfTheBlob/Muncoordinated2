@@ -293,14 +293,24 @@ label {
 }
 
 input {
-    background-color: var(--background-light);
-    transition-duration: 0.1s;
-    border-width: 1px;
+    background: var(--background-light);
+    color: var(--foreground-lightest);
     border-color: var(--highlight-light);
+    border-width: 1px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: start;
+    margin: 0rem;
+
+    &:hover {
+        background: var(--background-lightest);
+        box-shadow: 0 0 4px 4px var(--background-darkest);
+    }
 
     &:focus {
-        border-color: transparent;
-        outline-color: var(--highlight-light);
+        background: var(--background-lightest);
+        outline: none;
     }
 
     &.is-error {
@@ -311,5 +321,10 @@ input {
             border-color: transparent;
             outline-color: var(--highlight-error);
         }
+    }
+
+    &:disabled {
+        background: var(--background-dark);
+        color: var(--foreground-dark);
     }
 }
