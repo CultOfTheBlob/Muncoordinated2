@@ -1,6 +1,7 @@
 use leptos::ev::{KeyboardEvent, MouseEvent};
 use leptos::prelude::*;
 
+/// A basic combobox
 #[component]
 pub fn ComboBox(
     options: Vec<String>,

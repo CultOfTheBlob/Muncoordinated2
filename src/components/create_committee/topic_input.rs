@@ -1,6 +1,8 @@
 use leptos::ev;
 use leptos::prelude::*;
 
+/// Input for the committee topic
+/// Optional
 #[component]
 pub fn Input() -> impl IntoView {
     let (topic, set_topic) = signal(String::new());

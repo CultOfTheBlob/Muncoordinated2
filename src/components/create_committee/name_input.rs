@@ -1,6 +1,8 @@
 use leptos::ev;
 use leptos::prelude::*;
 
+/// Input for the committee name
+/// Required
 #[component]
 pub fn Input() -> impl IntoView {
     let (name, set_name) = signal(String::new());

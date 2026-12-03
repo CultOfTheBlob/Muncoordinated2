@@ -2,7 +2,7 @@ use crate::routes::COMMITTEE;
 use leptos::prelude::*;
 use leptos_router::components::A;
 
-/// A button to route to the committee creation page
+/// A button to route to the committee page
 #[component]
 pub fn Button() -> impl IntoView {
     view! {

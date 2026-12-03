@@ -1,6 +1,8 @@
 use leptos::ev;
 use leptos::prelude::*;
 
+/// Input for the conference name
+/// Optional
 #[component]
 pub fn Input() -> impl IntoView {
     let (conference, set_conference) = signal(String::new());
