@@ -15,15 +15,18 @@ pub fn CreateCommittee() -> impl IntoView {
     Effect::new(move |_| form_is_valid.set(name_input::validate(&name)));
 
     let selected = RwSignal::new(None::<String>);
-    let frameworks = vec![
-        String::from("African Union"),
-        String::from("Association of Southeast Asian Nations"),
-        String::from("BRICS"),
-        String::from("European Union"),
-        String::from("G20"),
-        String::from("North Atlantic Treaty Organization"),
-        String::from("UN Security Council"),
-    ];
+    let templates = [
+        "African Union",
+        "Association of Southeast Asian Nations",
+        "BRICS",
+        "European Union",
+        "G20",
+        "North Atlantic Treaty Organization",
+        "UN Security Council",
+    ]
+    .iter()
+    .map(ToString::to_string)
+    .collect();
 
     view! {
         <ErrorBoundary fallback=|errors| {
@@ -50,7 +53,7 @@ pub fn CreateCommittee() -> impl IntoView {
 
                 <div class="create-committee-fields-container">
                     <ComboBox
-                        options=frameworks
+                        options=templates
                         selected=selected
                         label="Template:"
                         placeholder="Template to skip manual member creation (optional)"
