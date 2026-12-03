@@ -1,14 +1,52 @@
+.create-committee-layout {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    gap: 1.5rem;
+    width: 50%;
+
+    background: var(--background-darkest);
+    color: var(--foreground-lightest);
+}
+
 .create-committee-fields-container {
     display: flex;
-    width: 25%;
+    flex: 1 1 65%;
     flex-direction: column;
     justify-content: center;
-    align-items: left;
+    align-items: stretch;
     gap: 2.5rem;
     padding: 2rem;
     background-color: var(--background-dark);
     border: 1px solid var(--highlight-dark);
     border-radius: 8px;
+}
+
+.create-committee-template-info-container {
+    position: relative;
+    flex: 0 0 35%;
+    min-height: 0;
+    background-color: var(--background-dark);
+    border: 1px solid var(--highlight-dark);
+    border-radius: 8px;
+}
+
+.create-committee-template-info-scroll {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    overflow-y: auto;
+    gap: 0.1rem;
+    padding: 0.75rem;
+}
+
+.create-committee-template-info-scroll p {
+    margin: 0;
 }
 
 .create-buttons-fields-container {

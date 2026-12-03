@@ -66,6 +66,10 @@ body {
     color: var(--foreground-lightest);
 }
 
+.container > * {
+    flex-shrink: 0;
+}
+
 .buttons {
     display: flex;
     justify-content: space-evenly;
