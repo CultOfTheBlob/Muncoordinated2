@@ -4,10 +4,10 @@ use leptos_router::components::A;
 
 /// A button to route to the committee page
 #[component]
-pub fn Button() -> impl IntoView {
+pub fn Button(form_is_valid: RwSignal<bool>) -> impl IntoView {
     view! {
         <A href=COMMITTEE>
-            <button class="tooltip">
+            <button class="tooltip" disabled=move || form_is_valid.get()>
                 "Finish"
                 <svg
                     class="finish-arrow"
@@ -22,7 +22,8 @@ pub fn Button() -> impl IntoView {
                 >
                     <path d="M5 12h14" />
                     <path d="m12 5 7 7-7 7" />
-                </svg> <span class="tooltip-text">"Go to committee page"</span>
+                </svg>
+                <span class="tooltip-text">"Go to committee page"</span>
             </button>
         </A>
     }

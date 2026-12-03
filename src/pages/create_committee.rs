@@ -11,6 +11,9 @@ pub fn CreateCommittee() -> impl IntoView {
     let (topic, set_topic) = signal(String::new());
     let (conference, set_conference) = signal(String::new());
 
+    let form_is_valid = RwSignal::new(false);
+    Effect::new(move |_| form_is_valid.set(name_input::validate(&name)));
+
     let selected = RwSignal::new(None::<String>);
     let frameworks = vec![
         String::from("African Union"),
@@ -59,7 +62,7 @@ pub fn CreateCommittee() -> impl IntoView {
 
                     <div class="create-buttons-fields-container">
                         <cancel_btn::Button />
-                        <finish_btn::Button />
+                        <finish_btn::Button form_is_valid=form_is_valid />
                     </div>
                 </div>
 
