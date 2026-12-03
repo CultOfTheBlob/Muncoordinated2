@@ -14,7 +14,6 @@ pub fn CreateCommittee() -> impl IntoView {
     let form_is_valid = RwSignal::new(false);
     Effect::new(move |_| form_is_valid.set(name_input::validate(&name)));
 
-    let selected = RwSignal::new(None::<String>);
     let templates = [
         "African Union",
         "Association of Southeast Asian Nations",
@@ -27,6 +26,13 @@ pub fn CreateCommittee() -> impl IntoView {
     .iter()
     .map(ToString::to_string)
     .collect();
+
+    let template = RwSignal::new(None::<String>);
+    Effect::new(move |_| {
+        if let Some(selected) = template.get() {
+            set_name.set(selected);
+        }
+    });
 
     view! {
         <ErrorBoundary fallback=|errors| {
@@ -56,7 +62,7 @@ pub fn CreateCommittee() -> impl IntoView {
                     <div class="create-committee-fields-container">
                         <ComboBox
                             options=templates
-                            selected=selected
+                            selected=template
                             label="Template:"
                             placeholder="Template to skip manual member creation (optional)"
                         />
@@ -76,7 +82,7 @@ pub fn CreateCommittee() -> impl IntoView {
 
                     <div class="create-committee-template-info-container">
                         <div class="create-committee-template-info-scroll">
-                            {move || get_speaker_list(selected.get().unwrap_or_default())}
+                            {move || get_speaker_list(template.get().unwrap_or_default())}
                         </div>
                     </div>
 
