@@ -7,6 +7,10 @@ use leptos::prelude::*;
 /// Committee Creation Page
 #[component]
 pub fn CreateCommittee() -> impl IntoView {
+    let (name, set_name) = signal(String::new());
+    let (topic, set_topic) = signal(String::new());
+    let (conference, set_conference) = signal(String::new());
+
     let selected = RwSignal::new(None::<String>);
     let frameworks = vec![
         String::from("African Union"),
@@ -49,9 +53,9 @@ pub fn CreateCommittee() -> impl IntoView {
                         placeholder="Template to skip manual member creation (optional)"
                     />
 
-                    <name_input::Input />
-                    <topic_input::Input />
-                    <conference_input::Input />
+                    <name_input::Input name=name set_name=set_name />
+                    <topic_input::Input topic=topic set_topic=set_topic />
+                    <conference_input::Input conference=conference set_conference=set_conference />
 
                     <div class="create-buttons-fields-container">
                         <cancel_btn::Button />

@@ -4,10 +4,9 @@ use leptos::prelude::*;
 /// Input for the committee name
 /// Required
 #[component]
-pub fn Input() -> impl IntoView {
-    let (name, set_name) = signal(String::new());
+pub fn Input(name: ReadSignal<String>, set_name: WriteSignal<String>) -> impl IntoView {
     let (touched, set_touched) = signal(false);
-    let is_error = Memo::new(move |_| touched.get() && name.get().trim().is_empty());
+    let is_error = Memo::new(move |_| touched.get() && validate(&name));
 
     view! {
         <div class="field">
@@ -32,4 +31,8 @@ pub fn Input() -> impl IntoView {
             />
         </div>
     }
+}
+
+pub fn validate(name: &ReadSignal<String>) -> bool {
+    name.get().trim().is_empty()
 }

@@ -4,9 +4,7 @@ use leptos::prelude::*;
 /// Input for the committee topic
 /// Optional
 #[component]
-pub fn Input() -> impl IntoView {
-    let (topic, set_topic) = signal(String::new());
-
+pub fn Input(topic: ReadSignal<String>, set_topic: WriteSignal<String>) -> impl IntoView {
     view! {
         <div class="field">
             <label for="topic-input">"Topic:"</label>

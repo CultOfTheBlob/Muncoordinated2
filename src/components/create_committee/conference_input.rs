@@ -4,9 +4,7 @@ use leptos::prelude::*;
 /// Input for the conference name
 /// Optional
 #[component]
-pub fn Input() -> impl IntoView {
-    let (conference, set_conference) = signal(String::new());
-
+pub fn Input(conference: ReadSignal<String>, set_conference: WriteSignal<String>) -> impl IntoView {
     view! {
         <div class="field">
             <label for="conference-input">"Conference:"</label>
