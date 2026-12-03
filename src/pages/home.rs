@@ -23,7 +23,7 @@ pub fn Home() -> impl IntoView {
             }
         }>
 
-            <div class="container">
+            <div class="container" style="gap: 0.1rem;">
 
                 <h1>"Muncoordinated 2"</h1>
 
