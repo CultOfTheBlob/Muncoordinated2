@@ -284,6 +284,7 @@ button {
     &:disabled {
         background: var(--background-light);
         color: var(--foreground-dark);
+        border-color: var(--background-lightest);
     }
 }
 
