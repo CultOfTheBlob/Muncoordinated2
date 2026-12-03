@@ -14,7 +14,7 @@ pub fn Input() -> impl IntoView {
             <input
                 id="conference-input"
                 type="text"
-                placeholder="Committee Topic"
+                placeholder="Conference Name"
 
                 prop:value=conference
 
