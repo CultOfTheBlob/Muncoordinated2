@@ -1,12 +1,26 @@
-use crate::routes::COMMITTEE;
+use crate::{
+    pages::create_committee::{Committee, route},
+    routes::COMMITTEE,
+};
 use leptos::prelude::*;
 use leptos_router::components::A;
 
 /// A button to route to the committee page
 #[component]
-pub fn Button(form_is_valid: RwSignal<bool>) -> impl IntoView {
+pub fn Button(form_is_valid: ReadSignal<bool>, committee: Committee) -> impl IntoView {
+    let (route, set_route) = signal(String::new());
+
+    Effect::new(move |_| {
+        let template = committee.template();
+        let name = committee.name();
+        let topic = committee.topic();
+        let conference = committee.conference();
+
+        set_route.set(route::generate(&template, &name, &topic, &conference).unwrap_or_default());
+    });
+
     view! {
-        <A href=COMMITTEE>
+        <A href={move || format!("{COMMITTEE}/{}", route.get())}>
             <button class="tooltip" disabled=move || form_is_valid.get()>
                 "Finish"
                 <svg

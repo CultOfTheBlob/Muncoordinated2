@@ -18,13 +18,15 @@ log = "0.4"
 console_error_panic_hook = "0.1"
 strum = { version = "0.25", features = ["derive", "strum_macros"] }
 strum_macros = "0.25"
+rand = "0.10.4"
+sha2 = "0.11.3"
+getrandom = { version = "0.4.3", features = ["wasm_js"] }
 
 
 [dev-dependencies]
 wasm-bindgen = "0.2"
 wasm-bindgen-test = "0.3"
 web-sys = { version = "0.3", features = ["Document", "Window"] }
-
 
 [profile.release]
 opt-level = 'z'

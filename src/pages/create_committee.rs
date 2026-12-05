@@ -7,7 +7,7 @@ use crate::{
 };
 use leptos::prelude::*;
 
-mod route;
+pub mod route;
 mod templates;
 
 /// Committee Creation Page
@@ -71,7 +71,7 @@ pub fn CreateCommittee() -> impl IntoView {
 
                         <div class="create-buttons-fields-container">
                             <cancel_btn::Button />
-                            <finish_btn::Button form_is_valid=form_is_valid />
+                            <finish_btn::Button form_is_valid=form_is_valid.read_only() committee=Committee::new(template, name, topic, conference) />
                         </div>
                     </div>
 
@@ -84,5 +84,43 @@ pub fn CreateCommittee() -> impl IntoView {
                 </div>
             </div>
         </ErrorBoundary>
+    }
+}
+
+pub struct Committee {
+    template: ReadSignal<Option<String>>,
+    name: ReadSignal<String>,
+    topic: ReadSignal<String>,
+    conference: ReadSignal<String>,
+}
+
+impl Committee {
+    pub fn new(
+        template: RwSignal<Option<String>>,
+        name: ReadSignal<String>,
+        topic: ReadSignal<String>,
+        conference: ReadSignal<String>,
+    ) -> Committee {
+        let template = template.read_only();
+
+        Committee {
+            template,
+            name,
+            topic,
+            conference,
+        }
+    }
+
+    pub fn template(&self) -> String {
+        self.template.get().unwrap_or_default()
+    }
+    pub fn name(&self) -> String {
+        self.name.get()
+    }
+    pub fn topic(&self) -> String {
+        self.topic.get()
+    }
+    pub fn conference(&self) -> String {
+        self.conference.get()
     }
 }
