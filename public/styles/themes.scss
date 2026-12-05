@@ -18,3 +18,43 @@
     --highlight-warning: #ebcb8b;
     --highlight-ok: #a3be8c;
 }
+
+[data-theme="kanagawa"] {
+    --background-darkest: #1f1f28;
+    --background-dark: #2a2a37;
+    --background-light: #223249;
+    --background-lightest: #363646;
+
+    --foreground-dark: #727169;
+    --foreground-light: #c8c093;
+    --foreground-lightest: #dcd7ba;
+
+    --highlight-darkest: #938aa9;
+    --highlight-dark: #957fb8;
+    --highlight-light: #7e9cd8;
+    --highlight-lightest: #7fb4ca;
+
+    --highlight-error: #c34043;
+    --highlight-warning: #dca561;
+    --highlight-ok: #98bb6c;
+}
+
+[data-theme="gruvbox"] {
+    --background-darkest: #1d2021;
+    --background-dark: #1f1f28;
+    --background-light: #32302f;
+    --background-lightest: #504945;
+
+    --foreground-dark: #bdae93;
+    --foreground-light: #a89984;
+    --foreground-lightest: #928374;
+
+    --highlight-darkest: #b16286;
+    --highlight-dark: #458588;
+    --highlight-light: #d3869b;
+    --highlight-lightest: #83a598;
+
+    --highlight-error: #fb4934;
+    --highlight-warning: #fe8019;
+    --highlight-ok: #8ec07c;
+}

@@ -2,8 +2,10 @@ use crate::{
     components::{
         combobox::ComboBox,
         create_committee::{cancel_btn, conference_input, finish_btn, name_input, topic_input},
+        theme_picker::ThemePicker,
     },
     pages::create_committee::templates::TEMPLATES,
+    themes::Themes,
 };
 use leptos::prelude::*;
 
@@ -12,7 +14,7 @@ mod templates;
 
 /// Committee Creation Page
 #[component]
-pub fn CreateCommittee() -> impl IntoView {
+pub fn CreateCommittee(theme: RwSignal<Themes>) -> impl IntoView {
     let (name, set_name) = signal(String::new());
     let (topic, set_topic) = signal(String::new());
     let (conference, set_conference) = signal(String::new());
@@ -71,18 +73,26 @@ pub fn CreateCommittee() -> impl IntoView {
 
                         <div class="create-buttons-fields-container">
                             <cancel_btn::Button />
-                            <finish_btn::Button form_is_valid=form_is_valid.read_only() committee=Committee::new(template, name, topic, conference) />
+                            <finish_btn::Button
+                                form_is_valid=form_is_valid.read_only()
+                                committee=Committee::new(template, name, topic, conference)
+                            />
                         </div>
                     </div>
 
                     <div class="create-committee-template-info-container">
                         <div class="create-committee-template-info-scroll">
-                            {move || templates::get_speaker_list(template.get().unwrap_or_default())}
+                            {move || templates::get_speaker_list(
+                                template.get().unwrap_or_default(),
+                            )}
                         </div>
                     </div>
 
                 </div>
             </div>
+
+            <ThemePicker theme=theme />
+
         </ErrorBoundary>
     }
 }

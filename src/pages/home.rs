@@ -1,9 +1,12 @@
-use crate::components::home::create_committee_btn;
+use crate::{
+    components::{home::create_committee_btn, theme_picker::ThemePicker},
+    themes::Themes,
+};
 use leptos::prelude::*;
 
 /// Default Home Page
 #[component]
-pub fn Home() -> impl IntoView {
+pub fn Home(theme: RwSignal<Themes>) -> impl IntoView {
     view! {
         <ErrorBoundary fallback=|errors| {
             view! {
@@ -38,6 +41,9 @@ pub fn Home() -> impl IntoView {
                 </div>
 
             </div>
+
+            <ThemePicker theme=theme />
+
         </ErrorBoundary>
     }
 }
