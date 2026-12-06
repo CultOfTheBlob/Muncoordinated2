@@ -27,6 +27,7 @@
     leptosfmt
     cargo-seek
     cargo-nextest
+    stylance-cli
   ];
 
   git-hooks.hooks = {

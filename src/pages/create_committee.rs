@@ -1,6 +1,6 @@
 use crate::{
     components::{
-        combobox::ComboBox,
+        combo_box::ComboBox,
         create_committee::{cancel_btn, conference_input, finish_btn, name_input, topic_input},
         theme_picker::ThemePicker,
     },
@@ -8,9 +8,12 @@ use crate::{
     themes::Themes,
 };
 use leptos::prelude::*;
+use stylance::import_style;
 
 pub mod route;
 mod templates;
+
+import_style!(style, "create_committee.module.scss");
 
 /// Committee Creation Page
 #[component]
@@ -54,9 +57,9 @@ pub fn CreateCommittee(theme: RwSignal<Themes>) -> impl IntoView {
 
                 <h1>"Muncoordinated 2"</h1>
 
-                <div class="create-committee-layout">
+                <div class=style::layout>
 
-                    <div class="create-committee-fields-container">
+                    <div class=style::fields_container>
                         <ComboBox
                             options=templates
                             selected=template
@@ -71,7 +74,7 @@ pub fn CreateCommittee(theme: RwSignal<Themes>) -> impl IntoView {
                             set_conference=set_conference
                         />
 
-                        <div class="create-buttons-fields-container">
+                        <div class=style::buttons_container>
                             <cancel_btn::Button />
                             <finish_btn::Button
                                 form_is_valid=form_is_valid.read_only()
@@ -80,8 +83,8 @@ pub fn CreateCommittee(theme: RwSignal<Themes>) -> impl IntoView {
                         </div>
                     </div>
 
-                    <div class="create-committee-template-info-container">
-                        <div class="create-committee-template-info-scroll">
+                    <div class=style::template_info_container>
+                        <div class=style::template_info_scroll>
                             {move || templates::get_speaker_list(
                                 template.get().unwrap_or_default(),
                             )}

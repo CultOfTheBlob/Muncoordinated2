@@ -1,4 +1,7 @@
 use leptos::prelude::*;
+use stylance::import_style;
+
+import_style!(style, "not_found.module.scss");
 
 /// 404 Not Found Page
 #[component]

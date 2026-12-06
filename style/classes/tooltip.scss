@@ -1,0 +1,34 @@
+.tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip-text {
+    visibility: hidden;
+    opacity: 0;
+
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: var(--background-lightest);
+    color: var(--foreground-lightest);
+    padding: 5px 10px;
+    border-radius: 5px;
+    white-space: nowrap;
+    z-index: 10;
+
+    transition:
+        opacity 0.2s ease,
+        visibility 0s linear 0.5s;
+}
+
+.tooltip:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+
+    transition:
+        opacity 0.2s ease 0.5s,
+        visibility 0s linear 0s;
+}

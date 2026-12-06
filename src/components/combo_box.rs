@@ -1,5 +1,8 @@
 use leptos::ev::{KeyboardEvent, MouseEvent};
 use leptos::prelude::*;
+use stylance::{classes, import_style};
+
+import_style!(style, "combo_box.module.scss");
 
 /// A basic combobox
 #[component]
@@ -76,11 +79,11 @@ pub fn ComboBox(
         <div class="field">
             <label>{label}</label>
 
-            <div class="combo-box" class:is-open=move || is_open.get()>
-                <div class="combo-box__control">
+            <div class=style::combo_box class=(style::is_open, is_open.get())>
+                <div class=style::control>
                     <input
                         type="text"
-                        class="combo-box__input"
+                        class=style::input
                         role="combobox"
                         aria-expanded=move || is_open.get().to_string()
                         aria-autocomplete="list"
@@ -106,7 +109,7 @@ pub fn ComboBox(
                         fallback=move || {
                             view! {
                                 <span
-                                    class="combo-box__icon combo-box__icon--chevron"
+                                    class=classes!(style::icon, style::icon_chevron)
                                     aria-hidden="true"
                                 >
                                     <svg
@@ -125,7 +128,7 @@ pub fn ComboBox(
                     >
                         <button
                             type="button"
-                            class="combo-box__clear"
+                            class=style::clear
                             aria-label="Clear selection"
                             on:mousedown=move |ev: MouseEvent| {
                                 ev.prevent_default();
@@ -152,7 +155,7 @@ pub fn ComboBox(
                 </div>
 
                 <Show when=move || is_open.get() && !filtered.get().is_empty()>
-                    <ul class="combo-box__list" role="listbox">
+                    <ul class=style::list role="listbox">
                         {move || {
                             filtered
                                 .get()
@@ -164,8 +167,8 @@ pub fn ComboBox(
                                     view! {
                                         <li
                                             role="option"
-                                            class="combo-box__option"
-                                            class:is-active=move || active_idx.get() == idx
+                                            class=style::option
+                                            class=(style::is_active, active_idx.get() == idx)
                                             aria-selected=move || {
                                                 (selected.get().as_ref() == Some(&item_check)).to_string()
                                             }

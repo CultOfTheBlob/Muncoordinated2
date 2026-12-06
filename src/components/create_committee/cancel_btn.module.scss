@@ -1,4 +1,4 @@
-.cancel-btn {
+.btn {
     background-color: var(--background-light);
     border-color: var(--highlight-error);
 
@@ -7,7 +7,7 @@
     }
 }
 
-.cancel-arrow {
+.arrow {
     display: inline-block;
     vertical-align: middle;
     margin-right: 4px;
@@ -16,7 +16,7 @@
     color: var(--foreground-lightest);
 }
 
-button:hover .cancel-arrow {
+button:hover .arrow {
     transform: translateX(-4px);
     color: var(--foreground-lightest);
 }

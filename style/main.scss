@@ -1,0 +1,119 @@
+@use "./stylance.scss";
+@use "./themes";
+@use "./classes/tooltip.scss";
+@use "./classes/container.scss";
+@use "./classes/buttons.scss";
+@use "./classes/field.scss";
+
+@import "https://unpkg.com/open-props";
+@import "https://unpkg.com/open-props/normalize.min.css";
+@import "https://unpkg.com/open-props/buttons.min.css";
+
+@font-face {
+    src:
+        url("../fonts/MDUI-Regular.woff2") format("woff2"),
+        url("../fonts/MDUI-Bold.woff2") format("woff2"),
+        url("../fonts/MDUI-Italic.woff2") format("woff2"),
+        url("../fonts/MDUI-BoldItalic.woff2") format("woff2");
+    font-family: "MDUI";
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+    font-family: "MDUI";
+    text-align: center;
+    background: var(--background-darkest);
+    color: var(--foreground-light);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-align: center;
+    margin: 0 auto;
+    padding: 2rem;
+
+    color: var(--foreground-lightest);
+}
+
+p,
+button {
+    margin: var(--size-6);
+}
+
+p {
+    color: var(--foreground-lightest);
+}
+
+body > picture,
+button {
+    background: var(--highlight-lightest);
+    color: var(--foreground-lightest);
+    border-color: var(--highlight-light);
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    margin: 0rem;
+
+    &:hover {
+        background: var(--highlight-light);
+        box-shadow: 0 0 4px 4px var(--background-darkest);
+    }
+
+    &:active {
+        background: var(--highlight-dark);
+    }
+
+    &:disabled {
+        background: var(--background-light);
+        color: var(--foreground-dark);
+        border-color: var(--background-lightest);
+    }
+}
+
+label {
+    display: inline;
+}
+
+input {
+    background: var(--background-light);
+    color: var(--foreground-lightest);
+    border-color: var(--highlight-light);
+    border-width: 1px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: start;
+    margin: 0rem;
+
+    &:hover {
+        background: var(--background-lightest);
+        box-shadow: 0 0 4px 4px var(--background-darkest);
+    }
+
+    &:focus {
+        background: var(--background-lightest);
+        outline: none;
+    }
+
+    &.is-error {
+        border-color: var(--highlight-error);
+        border-width: 1px;
+
+        &:focus {
+            background: var(--background-lightest);
+            outline: none;
+        }
+    }
+
+    &:disabled {
+        background: var(--background-dark);
+        color: var(--foreground-dark);
+    }
+}

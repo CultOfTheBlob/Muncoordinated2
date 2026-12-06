@@ -3,6 +3,9 @@ use crate::{
     themes::Themes,
 };
 use leptos::prelude::*;
+use stylance::import_style;
+
+import_style!(style, "home.module.scss");
 
 /// Default Home Page
 #[component]
@@ -30,13 +33,13 @@ pub fn Home(theme: RwSignal<Themes>) -> impl IntoView {
 
                 <h1>"Muncoordinated 2"</h1>
 
-                <h5 class="sub-header">
+                <h5 class=style::sub_header>
                     "The collaborative browser-based Model UN committee management app but better"
                 </h5>
 
-                <h5 class="sub-header">"but better"</h5>
+                <h5 class=style::sub_header>"but better"</h5>
 
-                <div class="buttons create-committee-button">
+                <div class=format!("buttons {}", style::create_committee_btn)>
                     <create_committee_btn::Button />
                 </div>
 

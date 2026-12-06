@@ -4,6 +4,9 @@ use crate::{
 };
 use leptos::prelude::*;
 use leptos_router::components::A;
+use stylance::import_style;
+
+import_style!(style, "finish_btn.module.scss");
 
 /// A button to route to the committee page
 #[component]
@@ -24,7 +27,7 @@ pub fn Button(form_is_valid: ReadSignal<bool>, committee: Committee) -> impl Int
             <button class="tooltip" disabled=move || form_is_valid.get()>
                 "Finish"
                 <svg
-                    class="finish-arrow"
+                    class=style::arrow
                     width="16"
                     height="16"
                     viewBox="0 0 24 24"

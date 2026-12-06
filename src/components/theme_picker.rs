@@ -1,9 +1,8 @@
 use crate::themes::Themes;
-use leptos::ev;
-use leptos::html;
-use leptos::prelude::*;
-use leptos::wasm_bindgen::JsCast;
-use leptos::web_sys;
+use leptos::{ev, html, prelude::*, wasm_bindgen::JsCast, web_sys};
+use stylance::{classes, import_style};
+
+import_style!(style, "theme_picker.module.scss");
 
 #[component]
 pub fn ThemePicker(theme: RwSignal<Themes>) -> impl IntoView {
@@ -43,7 +42,7 @@ pub fn ThemePicker(theme: RwSignal<Themes>) -> impl IntoView {
                 .collect_view();
 
             view! {
-                <ul role="listbox" class="theme-picker__menu">
+                <ul role="listbox" class=style::menu>
                     {items}
                 </ul>
             }
@@ -51,14 +50,14 @@ pub fn ThemePicker(theme: RwSignal<Themes>) -> impl IntoView {
     };
 
     view! {
-        <div node_ref=picker_ref class="theme-picker">
+        <div node_ref=picker_ref class=style::theme_picker>
             <button
                 type="button"
                 aria-haspopup="listbox"
                 aria-expanded=move || open.get().to_string()
                 aria-label="Choose theme"
                 title="Choose theme"
-                class="theme-picker__btn theme-picker__trigger"
+                class=classes!(style::btn, style::trigger)
                 on:click=move |_| set_open.update(|v| *v = !*v)
             >
                 <svg
@@ -69,7 +68,7 @@ pub fn ThemePicker(theme: RwSignal<Themes>) -> impl IntoView {
                     stroke-width="2"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    class="theme-picker__icon"
+                    class=style::icon
                     width="18"
                     height="18"
                     aria-hidden="true"
@@ -95,21 +94,14 @@ fn ThemeOption(
 ) -> impl IntoView {
     let is_selected = Memo::new(move |_| theme.get() == item);
 
-    let option_class = move || {
-        if is_selected.get() {
-            "theme-picker__btn theme-picker__option theme-picker__option--selected"
-        } else {
-            "theme-picker__btn theme-picker__option"
-        }
-    };
-
     view! {
-        <li class="theme-picker__item">
+        <li class=style::item>
             <button
                 type="button"
                 role="option"
                 aria-selected=move || is_selected.get().to_string()
-                class=option_class
+                class=classes!(style::btn, style::option)
+                class=(style::selected, is_selected.get())
                 on:click=move |_| on_select(item)
             >
                 <span>{item.to_string()}</span>
@@ -122,7 +114,7 @@ fn ThemeOption(
 #[component]
 fn CheckIcon() -> impl IntoView {
     view! {
-        <span aria-hidden="true" class="theme-picker__check">
+        <span aria-hidden="true" class=style::check>
             <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"

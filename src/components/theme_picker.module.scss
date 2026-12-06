@@ -29,7 +29,7 @@
     color: var(--foreground-lightest);
 }
 
-.theme-picker__menu {
+.menu {
     position: absolute;
     bottom: calc(100% + 0.5rem);
     right: 0;
@@ -51,12 +51,12 @@
     animation: theme-menu-pop 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.theme-picker__item {
+.item {
     margin: 0;
     padding: 0;
 }
 
-.theme-picker__btn {
+.btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -89,13 +89,13 @@
     }
 }
 
-.theme-picker__trigger {
+.trigger {
     width: 2.25rem;
     height: 2.25rem;
     background-color: var(--background-dark);
     color: var(--foreground-lightest);
 
-    .theme-picker__icon {
+    .icon {
         display: block;
         width: 1.125rem;
         height: 1.125rem;
@@ -107,7 +107,7 @@
         transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    &:hover .theme-picker__icon {
+    &:hover .icon {
         color: var(--highlight-lightest);
         stroke: var(--highlight-lightest);
     }
@@ -117,7 +117,7 @@
         border-color: var(--highlight-light);
         color: var(--highlight-lightest);
 
-        .theme-picker__icon {
+        .icon {
             color: var(--highlight-lightest);
             stroke: var(--highlight-lightest);
             transform: rotate(28deg) scale(1.06);
@@ -125,7 +125,7 @@
     }
 }
 
-.theme-picker__option {
+.option {
     width: 100%;
     justify-content: space-between;
     gap: 0.75rem;
@@ -133,26 +133,26 @@
     text-align: left;
     font-size: 0.875rem;
     font-weight: 500;
+}
 
-    &--selected {
-        background-color: var(--background-lightest);
-        border-color: var(--highlight-light);
+.selected {
+    background-color: var(--background-lightest);
+    border-color: var(--highlight-light);
+    color: var(--highlight-lightest);
+    font-weight: 600;
+
+    &:hover {
+        background-color: var(--highlight-dark);
+        border-color: var(--highlight-lightest);
         color: var(--highlight-lightest);
-        font-weight: 600;
 
-        &:hover {
-            background-color: var(--highlight-dark);
-            border-color: var(--highlight-lightest);
-            color: var(--highlight-lightest);
-
-            svg {
-                display: none;
-            }
+        svg {
+            display: none;
         }
     }
 }
 
-.theme-picker__check {
+.check {
     display: inline-flex;
     align-items: center;
     justify-content: center;
