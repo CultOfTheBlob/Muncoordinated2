@@ -22,7 +22,7 @@ pub fn CreateCommittee(theme: RwSignal<Themes>) -> impl IntoView {
     let (topic, set_topic) = signal(String::new());
     let (conference, set_conference) = signal(String::new());
 
-    let form_is_valid = RwSignal::new(false);
+    let form_is_valid = RwSignal::new(true);
     Effect::new(move |_| form_is_valid.set(name_input::validate(&name)));
 
     let templates = TEMPLATES.iter().map(ToString::to_string).collect();
