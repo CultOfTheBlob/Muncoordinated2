@@ -1,42 +1,19 @@
 //!  Muncoordinated, but better.
 
-use crate::{
-    pages::{create_committee::CreateCommittee, home::Home, not_found::NotFound},
-    routes::{CREATE_COMMITTEE, HOME},
-    themes::Themes,
-};
-use leptos::prelude::*;
-use leptos_meta::*;
-use leptos_router::{StaticSegment, components::*};
-
+pub mod app;
 mod components;
 mod pages;
 mod routes;
 pub mod themes;
 
-/// An app router which renders the homepage and handles 404's
-#[component]
-pub fn App() -> impl IntoView {
-    provide_meta_context();
+/// Initializes the application
+#[cfg(feature = "hydrate")]
+#[wasm_bindgen::prelude::wasm_bindgen]
+pub fn hydrate() {
+    use crate::app::*;
 
-    let theme = RwSignal::new(Themes::default());
+    _ = console_log::init_with_level(log::Level::Debug);
+    console_error_panic_hook::set_once();
 
-    view! {
-        <Html attr:lang="en" attr:dir="ltr" attr:data-theme=move || theme.get().to_string() />
-
-        <Title text="Muncoordinated2" />
-
-        <Meta charset="UTF-8" />
-        <Meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-        <Router>
-            <Routes fallback=|| NotFound>
-                <Route path=StaticSegment(HOME) view=move || view! { <Home theme=theme /> } />
-                <Route
-                    path=StaticSegment(CREATE_COMMITTEE)
-                    view=move || view! { <CreateCommittee theme=theme /> }
-                />
-            </Routes>
-        </Router>
-    }
+    leptos::mount::hydrate_body(App);
 }

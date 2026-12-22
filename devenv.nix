@@ -25,9 +25,13 @@
     bacon
     trunk
     leptosfmt
+    cargo-leptos
     cargo-seek
     cargo-nextest
     stylance-cli
+
+    wasm-bindgen-cli
+    dart-sass
   ];
 
   git-hooks.hooks = {

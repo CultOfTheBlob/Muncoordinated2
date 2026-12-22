@@ -1,7 +1,7 @@
-default: serve
+default: watch
 
-serve:
-  @trunk serve --open
+watch:
+  @cargo leptos watch
 
 fmt:
   @cargo fmt
@@ -13,4 +13,4 @@ test: lint
   @cargo test
 
 build: test
-  @cargo build
+  @cargo leptos build

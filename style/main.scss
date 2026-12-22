@@ -1,9 +1,9 @@
-@use "./stylance.scss";
-@use "./themes";
-@use "./classes/tooltip.scss";
-@use "./classes/container.scss";
-@use "./classes/buttons.scss";
-@use "./classes/field.scss";
+@use "stylance";
+@use "themes";
+@use "classes/tooltip";
+@use "classes/container";
+@use "classes/buttons";
+@use "classes/field";
 
 @import "https://unpkg.com/open-props";
 @import "https://unpkg.com/open-props/normalize.min.css";

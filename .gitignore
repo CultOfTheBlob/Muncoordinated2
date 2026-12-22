@@ -1,13 +1,10 @@
 debug
 target
-dist
+.sass-cache
+
+Cargo.lock
 
 **/*.rs.bk
-
-**/mutants.out*/
-
-rustc-ice-*.txt
-
 
 .devenv*
 devenv.local.nix
