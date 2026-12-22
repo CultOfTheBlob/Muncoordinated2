@@ -1,6 +1,6 @@
 use crate::{
-    app::pages::create_committee::{Committee, route},
-    app::routes::COMMITTEE,
+    app::{pages::create_committee::Committee, routes::COMMITTEE},
+    server::route,
 };
 use leptos::prelude::*;
 use leptos_router::components::A;

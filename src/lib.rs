@@ -1,6 +1,7 @@
 //!  Muncoordinated, but better.
 
 pub mod app;
+pub mod server;
 
 /// Initializes the application
 #[cfg(feature = "hydrate")]

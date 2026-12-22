@@ -1,21 +1,29 @@
+//! Functionality for generating dynamic routes for new committees
+
 use color_eyre::eyre;
 use sha2::{Digest, Sha256};
 use thiserror::Error;
 
 const ALPHABET: &[u8] = b"abcdefghijklmnopqrstuvwxyz";
 
+/// Errors returned by the `generate` function.
 #[derive(Debug, Error)]
 pub enum GenerateError {
+    /// Returned when filling `nonce` with random bytes fails.
     #[error("failed to fill nonce: {0}")]
     Entropy(String),
 
-    #[error("index {index} out of bounds")]
-    IndexOutOfBounds { index: usize, len: usize },
+    /// Returned when indexing into a slice fails.
+    #[error("index {0} out of bounds")]
+    IndexOutOfBounds(usize),
 
+    /// Returned when a remainder operation fails.
     #[error("invalid remainder operation")]
-    InvalidRemainder { dividend: usize, divisor: usize },
+    InvalidRemainder,
 }
 
+/// Generates a new random route based on a committees information.
+/// The output will be unique if given the same input twice as it relies on external state for seed generation.
 pub fn generate(
     template: &str,
     name: &str,
@@ -59,12 +67,9 @@ pub fn generate(
             let current_index = index;
             index = index.saturating_add(1);
 
-            let candidate = *seed.get(current_index).ok_or_else(|| {
-                eyre::Error::from(GenerateError::IndexOutOfBounds {
-                    index: current_index,
-                    len: seed.len(),
-                })
-            })?;
+            let candidate = *seed
+                .get(current_index)
+                .ok_or_else(|| eyre::Error::from(GenerateError::IndexOutOfBounds(current_index)))?;
 
             if candidate < 234 {
                 break candidate;
@@ -72,19 +77,14 @@ pub fn generate(
         };
 
         let alphabet_len = ALPHABET.len();
-        let letter_index = (byte as usize).checked_rem(alphabet_len).ok_or_else(|| {
-            eyre::Error::from(GenerateError::InvalidRemainder {
-                dividend: byte as usize,
-                divisor: alphabet_len,
-            })
-        })?;
+        let letter_index = (byte as usize)
+            .checked_rem(alphabet_len)
+            .ok_or_else(|| eyre::Error::from(GenerateError::InvalidRemainder))?;
 
-        let ch = *ALPHABET.get(letter_index).ok_or_else(|| {
-            eyre::Error::from(GenerateError::IndexOutOfBounds {
-                index: letter_index,
-                len: ALPHABET.len(),
-            })
-        })? as char;
+        let ch = *ALPHABET
+            .get(letter_index)
+            .ok_or_else(|| eyre::Error::from(GenerateError::IndexOutOfBounds(letter_index)))?
+            as char;
 
         out.push(ch);
     }

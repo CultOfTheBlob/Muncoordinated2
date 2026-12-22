@@ -10,7 +10,6 @@ use crate::{
 use leptos::prelude::*;
 use stylance::import_style;
 
-pub mod route;
 mod templates;
 
 import_style!(style, "create_committee.module.scss");
