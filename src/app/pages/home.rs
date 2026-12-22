@@ -1,6 +1,6 @@
 use crate::{
-    components::{home::create_committee_btn, theme_picker::ThemePicker},
-    themes::Themes,
+    app::components::{home::create_committee_btn, theme_picker::ThemePicker},
+    app::themes::Themes,
 };
 use leptos::prelude::*;
 use stylance::import_style;

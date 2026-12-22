@@ -1,11 +1,11 @@
 use crate::{
-    components::{
+    app::components::{
         combo_box::ComboBox,
         create_committee::{cancel_btn, conference_input, finish_btn, name_input, topic_input},
         theme_picker::ThemePicker,
     },
-    pages::create_committee::templates::TEMPLATES,
-    themes::Themes,
+    app::pages::create_committee::templates::TEMPLATES,
+    app::themes::Themes,
 };
 use leptos::prelude::*;
 use stylance::import_style;

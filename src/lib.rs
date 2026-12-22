@@ -1,10 +1,6 @@
 //!  Muncoordinated, but better.
 
 pub mod app;
-mod components;
-mod pages;
-mod routes;
-pub mod themes;
 
 /// Initializes the application
 #[cfg(feature = "hydrate")]

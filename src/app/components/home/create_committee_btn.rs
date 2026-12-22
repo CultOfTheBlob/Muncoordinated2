@@ -1,4 +1,4 @@
-use crate::routes::CREATE_COMMITTEE;
+use crate::app::routes::CREATE_COMMITTEE;
 use leptos::prelude::*;
 use leptos_router::components::A;
 use stylance::import_style;

@@ -1,4 +1,4 @@
-use crate::themes::Themes;
+use crate::app::themes::Themes;
 use leptos::{ev, html, prelude::*, wasm_bindgen::JsCast, web_sys};
 use stylance::{classes, import_style};
 

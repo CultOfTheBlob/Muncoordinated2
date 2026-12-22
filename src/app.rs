@@ -1,9 +1,9 @@
-//! Main application
+//! Frontend application structure
 
 use crate::{
-    pages::{create_committee::CreateCommittee, home::Home, not_found::NotFound},
-    routes::{CREATE_COMMITTEE, HOME},
-    themes::Themes,
+    app::pages::{create_committee::CreateCommittee, home::Home, not_found::NotFound},
+    app::routes::{CREATE_COMMITTEE, HOME},
+    app::themes::Themes,
 };
 use leptos::prelude::*;
 use leptos_meta::*;
@@ -12,6 +12,11 @@ use leptos_router::{
     StaticSegment,
     components::{Route, Router, Routes},
 };
+
+mod components;
+mod pages;
+mod routes;
+mod themes;
 
 /// Application shell
 pub fn shell(options: LeptosOptions) -> impl IntoView {
