@@ -1,3 +1,3 @@
 //! Backend server functionality
 
-pub mod route;
+pub mod committee;

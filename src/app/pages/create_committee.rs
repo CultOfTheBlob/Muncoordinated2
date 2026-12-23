@@ -1,11 +1,14 @@
 use crate::{
-    app::components::{
-        combo_box::ComboBox,
-        create_committee::{cancel_btn, conference_input, finish_btn, name_input, topic_input},
-        theme_picker::ThemePicker,
+    app::{
+        components::{
+            combo_box::ComboBox,
+            create_committee::{cancel_btn, conference_input, finish_btn, name_input, topic_input},
+            theme_picker::ThemePicker,
+        },
+        pages::create_committee::templates::TEMPLATES,
+        themes::Themes,
     },
-    app::pages::create_committee::templates::TEMPLATES,
-    app::themes::Themes,
+    server::committee::CommitteeInfo as ServerCommittee,
 };
 use leptos::prelude::*;
 use stylance::import_style;
@@ -77,7 +80,12 @@ pub fn CreateCommittee(theme: RwSignal<Themes>) -> impl IntoView {
                             <cancel_btn::Button />
                             <finish_btn::Button
                                 form_is_valid=form_is_valid.read_only()
-                                committee=Committee::new(template, name, topic, conference)
+                                committee=Committee::new(
+                                    template.read_only(),
+                                    name,
+                                    topic,
+                                    conference,
+                                )
                             />
                         </div>
                     </div>
@@ -99,6 +107,7 @@ pub fn CreateCommittee(theme: RwSignal<Themes>) -> impl IntoView {
     }
 }
 
+#[derive(Debug, Clone)]
 pub struct Committee {
     template: ReadSignal<Option<String>>,
     name: ReadSignal<String>,
@@ -108,13 +117,11 @@ pub struct Committee {
 
 impl Committee {
     pub fn new(
-        template: RwSignal<Option<String>>,
+        template: ReadSignal<Option<String>>,
         name: ReadSignal<String>,
         topic: ReadSignal<String>,
         conference: ReadSignal<String>,
     ) -> Committee {
-        let template = template.read_only();
-
         Committee {
             template,
             name,
@@ -123,16 +130,28 @@ impl Committee {
         }
     }
 
-    pub fn template(&self) -> String {
-        self.template.get().unwrap_or_default()
+    pub fn info(&self) -> (String, String, String, String) {
+        let template = self.template.get().unwrap_or_default();
+        let name = self.name.get();
+        let topic = self.topic.get();
+        let conference = self.conference.get();
+
+        (template, name, topic, conference)
     }
-    pub fn name(&self) -> String {
-        self.name.get()
-    }
-    pub fn topic(&self) -> String {
-        self.topic.get()
-    }
-    pub fn conference(&self) -> String {
-        self.conference.get()
+}
+
+impl From<Committee> for ServerCommittee {
+    fn from(value: Committee) -> Self {
+        let template = value.template.get().unwrap_or_default();
+        let name = value.name.get();
+        let topic = value.topic.get();
+        let conference = value.conference.get();
+
+        ServerCommittee {
+            template,
+            name,
+            topic,
+            conference,
+        }
     }
 }
