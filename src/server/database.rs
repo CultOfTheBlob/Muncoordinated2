@@ -1,0 +1,54 @@
+//! Functionality for manipulating the servers database
+
+use color_eyre::eyre;
+use leptos::reactive::owner::expect_context;
+use sqlx::{SqlitePool, sqlite::SqliteConnectOptions};
+use thiserror::Error;
+
+#[derive(Debug, Error)]
+enum Error {
+    #[error("failed to get system data dir")]
+    GetDataDir,
+}
+
+/// Add a committees name and route to the servers database
+pub async fn add_committee(name: &str, route: &str) -> Result<(), eyre::Error> {
+    let db = expect_context::<sqlx::SqlitePool>();
+
+    sqlx::query!(
+        "INSERT INTO committees (route, name)
+         VALUES (?, ?)",
+        route,
+        name
+    )
+    .execute(&db)
+    .await?;
+
+    Ok(())
+}
+
+/// Connect to the servers database
+pub async fn connect() -> Result<SqlitePool, eyre::Error> {
+    let dir = dirs::data_dir()
+        .ok_or_else(|| Error::GetDataDir)?
+        .join("muncoordinated2");
+
+    tokio::fs::create_dir_all(&dir).await?;
+
+    let options = SqliteConnectOptions::new()
+        .filename(dir.join("muncoordinated.db"))
+        .create_if_missing(true);
+
+    let pool = SqlitePool::connect_with(options).await?;
+
+    sqlx::query!(
+        "CREATE TABLE IF NOT EXISTS committees (
+            route         TEXT PRIMARY KEY,
+            name          TEXT NOT NULL
+        )",
+    )
+    .execute(&pool)
+    .await?;
+
+    Ok(pool)
+}

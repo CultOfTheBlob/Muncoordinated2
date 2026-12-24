@@ -44,6 +44,10 @@ rand = "0.10.4"
 sha2 = "0.11.3"
 getrandom = { version = "0.4.3", features = ["wasm_js"] }
 dirs = { version = "6", optional = true }
+sqlx = { version = "0.9.1", features = [
+    "runtime-tokio",
+    "sqlite",
+], optional = true }
 
 [features]
 hydrate = ["leptos/hydrate", "dep:console_error_panic_hook", "dep:wasm-bindgen"]
@@ -52,6 +56,7 @@ ssr = [
     "dep:axum",
     "dep:leptos_axum",
     "dep:dirs",
+    "dep:sqlx",
     "leptos/ssr",
     "leptos_meta/ssr",
     "leptos_router/ssr",

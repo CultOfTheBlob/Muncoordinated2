@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "CREATE TABLE IF NOT EXISTS committees (\n                route         TEXT PRIMARY KEY,\n                name          TEXT NOT NULL\n            )",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": []
+  },
+  "hash": "005b102943c39e906d26c1d65246d8b0cb09fa3be08101ee2bb7d9468701f980"
+}

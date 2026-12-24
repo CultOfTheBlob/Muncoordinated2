@@ -23,14 +23,16 @@
   packages = with pkgs; [
     just
     bacon
-    trunk
+    sqlite
     leptosfmt
     cargo-leptos
     cargo-seek
     cargo-nextest
-    stylance-cli
 
+    sqlx-cli
+    stylance-cli
     wasm-bindgen-cli
+
     dart-sass
   ];
 
@@ -51,4 +53,6 @@
   env.LD_LIBRARY_PATH = lib.makeLibraryPath [
     pkgs.openssl
   ];
+
+  dotenv.enable = true;
 }
