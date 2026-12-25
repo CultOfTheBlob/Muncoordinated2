@@ -9,25 +9,12 @@ use thiserror::Error;
 enum Error {
     #[error("failed to get system data dir")]
     GetDataDir,
+
+    #[error("failed to get committee: {0}")]
+    GetCommittee(String),
 }
 
-/// Add a committees name and route to the servers database
-pub async fn add_committee(name: &str, route: &str) -> Result<()> {
-    let db = expect_context::<sqlx::SqlitePool>();
-
-    sqlx::query!(
-        "INSERT INTO committees (route, name)
-         VALUES (?, ?)",
-        route,
-        name
-    )
-    .execute(&db)
-    .await?;
-
-    Ok(())
-}
-
-/// Connect to the servers database
+/// Connect to the servers database.
 pub async fn connect() -> Result<SqlitePool> {
     let dir = dirs::data_dir()
         .ok_or_else(|| Error::GetDataDir)?
@@ -51,4 +38,31 @@ pub async fn connect() -> Result<SqlitePool> {
     .await?;
 
     Ok(pool)
+}
+
+pub(super) async fn add_committee(name: &str, route: &str) -> Result<()> {
+    let db = expect_context::<sqlx::SqlitePool>();
+
+    sqlx::query!(
+        "INSERT INTO committees (route, name)
+         VALUES (?, ?)",
+        route,
+        name
+    )
+    .execute(&db)
+    .await?;
+
+    Ok(())
+}
+
+pub(super) async fn get_committee(route: String) -> Result<String> {
+    let db = expect_context::<sqlx::SqlitePool>();
+
+    let row = sqlx::query!("SELECT name FROM committees WHERE route = ?", route)
+        .fetch_optional(&db)
+        .await?;
+
+    Ok(row
+        .map(|r| r.name)
+        .ok_or_else(|| Error::GetCommittee(route))?)
 }

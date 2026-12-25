@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 /// Creates a new committee in the server.
 #[server]
 pub async fn create_committee(
-    /// Used to generate a route for the committee
+    /// Used to generate a route for the committee.
     committee_info: CommitteeInfo,
 ) -> Result<String, ServerFnError> {
     use crate::server::database;
@@ -20,20 +20,33 @@ pub async fn create_committee(
     Ok(route)
 }
 
-/// Information about a committee
+/// Get a committee from the database based on its route.
+#[server]
+pub async fn get_committee(
+    /// The committees route.
+    route: String,
+) -> Result<String, ServerFnError> {
+    use crate::server::database;
+
+    database::get_committee(route)
+        .await
+        .map_err(|e| ServerFnError::new(e.to_string()))
+}
+
+/// Information about a committee.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CommitteeInfo {
-    /// The committee template
+    /// The committee template.
     pub template: String,
-    /// The committee name
+    /// The committee name.
     pub name: String,
-    /// The committee topic
+    /// The committee topic.
     pub topic: String,
-    /// The conference name
+    /// The conference name.
     pub conference: String,
 }
 
-/// Functionality for generating dynamic routes for new committees
+/// Functionality for generating dynamic routes for new committees.
 #[cfg(feature = "ssr")]
 mod route {
     use crate::server::committee::CommitteeInfo;
