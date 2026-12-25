@@ -7,7 +7,7 @@ edition = "2024"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-color-eyre = "0.6.5"
+color-eyre = { version = "0.6.5", optional = true }
 thiserror = "2.0.21"
 command-run = "1.2.0"
 itertools = "0.15.0"
@@ -34,15 +34,15 @@ web-sys = { version = "0.3", features = [
     "Window",
 ], optional = true }
 
-console_log = "1"
+console_log = { version = "1", optional = true }
 log = "0.4"
 console_error_panic_hook = { version = "0.1", optional = true }
 
 strum = { version = "0.25", features = ["derive", "strum_macros"] }
 strum_macros = "0.25"
-rand = "0.10.4"
-sha2 = "0.11.3"
-getrandom = { version = "0.4.3", features = ["wasm_js"] }
+rand = { version = "0.10.4", optional = true }
+sha2 = { version = "0.11.3", optional = true }
+getrandom = { version = "0.4.3", optional = true }
 dirs = { version = "6", optional = true }
 sqlx = { version = "0.9.1", features = [
     "runtime-tokio",
@@ -50,13 +50,22 @@ sqlx = { version = "0.9.1", features = [
 ], optional = true }
 
 [features]
-hydrate = ["leptos/hydrate", "dep:console_error_panic_hook", "dep:wasm-bindgen"]
+hydrate = [
+    "leptos/hydrate",
+    "dep:console_log",
+    "dep:console_error_panic_hook",
+    "dep:wasm-bindgen",
+]
 ssr = [
     "dep:tokio",
     "dep:axum",
     "dep:leptos_axum",
     "dep:dirs",
     "dep:sqlx",
+    "dep:rand",
+    "dep:sha2",
+    "dep:getrandom",
+    "dep:color-eyre",
     "leptos/ssr",
     "leptos_meta/ssr",
     "leptos_router/ssr",
