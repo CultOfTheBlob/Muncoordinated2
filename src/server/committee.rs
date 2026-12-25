@@ -37,7 +37,7 @@ pub struct CommitteeInfo {
 #[cfg(feature = "ssr")]
 mod route {
     use crate::server::committee::CommitteeInfo;
-    use color_eyre::eyre;
+    use color_eyre::eyre::{self, Result};
     use sha2::{Digest, Sha256};
     use thiserror::Error;
 
@@ -45,9 +45,6 @@ mod route {
 
     #[derive(Debug, Error)]
     enum Error {
-        #[error("failed to fill nonce: {0}")]
-        Entropy(String),
-
         #[error("index {0} out of bounds")]
         IndexOutOfBounds(usize),
 
@@ -57,15 +54,14 @@ mod route {
 
     /// Generates a new random route based on a committees information.
     /// The output will be unique if given the same input twice as it relies on external state for seed generation.
-    pub fn generate(committee_info: &CommitteeInfo) -> Result<String, eyre::Error> {
+    pub fn generate(committee_info: &CommitteeInfo) -> Result<String> {
         let template = &committee_info.template;
         let name = &committee_info.name;
         let topic = &committee_info.topic;
         let conference = &committee_info.conference;
 
         let mut nonce = [0u8; 16];
-        getrandom::fill(&mut nonce)
-            .map_err(|err| eyre::Error::from(Error::Entropy(format!("{err:?}"))))?;
+        getrandom::fill(&mut nonce)?;
 
         let mut hasher = Sha256::new();
         hasher.update(nonce);

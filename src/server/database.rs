@@ -1,6 +1,6 @@
 //! Functionality for manipulating the servers database
 
-use color_eyre::eyre;
+use color_eyre::eyre::Result;
 use leptos::reactive::owner::expect_context;
 use sqlx::{SqlitePool, sqlite::SqliteConnectOptions};
 use thiserror::Error;
@@ -12,7 +12,7 @@ enum Error {
 }
 
 /// Add a committees name and route to the servers database
-pub async fn add_committee(name: &str, route: &str) -> Result<(), eyre::Error> {
+pub async fn add_committee(name: &str, route: &str) -> Result<()> {
     let db = expect_context::<sqlx::SqlitePool>();
 
     sqlx::query!(
@@ -28,7 +28,7 @@ pub async fn add_committee(name: &str, route: &str) -> Result<(), eyre::Error> {
 }
 
 /// Connect to the servers database
-pub async fn connect() -> Result<SqlitePool, eyre::Error> {
+pub async fn connect() -> Result<SqlitePool> {
     let dir = dirs::data_dir()
         .ok_or_else(|| Error::GetDataDir)?
         .join("muncoordinated2");
